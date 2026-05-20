@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ander Lizarazu | Estudiante de Ingeniería Informática</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* VÍDEO DE FONDO (Singapur / Ciudad de noche) */
+        .video-background {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+            object-fit: cover;
+            opacity: 0.6; /* Oscurecemos un poco el vídeo para que se lea el texto */
+        }
+
+        /* BARRA DE NAVEGACIÓN ESTILO CRISTAL */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00e5ff; /* Color cian neón */
+        }
+
+        /* SECCIONES ESTILO TARJETAS DE CRISTAL (GLASSMORPHISM) */
+        section {
+            min-height: 100vh;
+            padding: 120px 10% 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .glass-card {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* ANIMACIONES */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00e5ff, #b900ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #00e5ff;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        /* GRID PARA PROYECTOS Y ESTUDIOS */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .mini-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .mini-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #00e5ff;
+        }
+
+        .mini-card h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.2);
+            color: #00e5ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* IMAGEN DE LA UNI */
+        .uni-image {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* HABILIDADES SINCERAS */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-pill {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            h1 { font-size: 2.5rem; }
+            header { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            section { padding-top: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <video autoplay loop muted playsinline class="video-background">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-city-traffic-on-a-bridge-at-night-32860-large.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <a href="#" class="logo">Ander.</a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#perfil">Perfil</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#formacion">Formación</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio">
+        <div class="glass-card">
+            <h1>Ander Lizarazu</h1>
+            <p style="font-size: 1.5rem; color: #fff;">Estudiante de Ingeniería Informática | 2º Año</p>
+            <p>Construyendo mis bases. Apasionado por la tecnología, el emprendimiento y el aprendizaje continuo. Busco mi primera oportunidad para aportar valor mientras termino mi grado.</p>
+        </div>
+    </section>
+    
+    <section id="perfil">
+        <div class="glass-card">
+            <h2>Sobre mí</h2>
+            <div class="grid-2">
+                <div>
+                    <p>En pleno segundo año de carrera y con unas ganas enormes de comerme el mundo tecnológico. Afronto cada proyecto con una energía brutal, buscando siempre ir un paso más allá de lo que nos enseñan en las aulas y listo para dar el 100%.</p>
+                    <p>En mi tiempo libre trasteo con el montaje de ordenadores, gestiono mi propia marca de ropa online (LizaTou) y, cuando puedo, me escapo a surfear a Laredo o animo al Athletic.</p>
+                </div>
+                <div>
+                    <h3 style="color: #fff; margin-bottom: 15px;">Conocimientos base</h3>
+                    <div class="skills-container">
+                        <span class="skill-pill">Java (Básico/Académico)</span>
+                        <span class="skill-pill">Python (Básico)</span>
+                        <span class="skill-pill">SQL (Fundamentos)</span>
+                        <span class="skill-pill">Hardware PC</span>
+                        <span class="skill-pill">Shopify / E-commerce</span>
+                    </div>
+                    <br>
+                    <h3 style="color: #fff; margin-bottom: 15px;">Idiomas</h3>
+                    <div class="skills-container">
+                        <span class="skill-pill">Español (Nativo)</span>
+                        <span class="skill-pill">Inglés (Medio-Alto)</span>
+                        <span class="skill-pill">Euskera (Medio-Alto)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <div class="glass-card">
+            <h2>Lo que estoy haciendo</h2>
+            <p>Estos son los proyectos académicos y personales en los que he aplicado lo que voy aprendiendo:</p>
+            
+            <div class="grid-2">
+                <div class="mini-card">
+                    <span class="tag">Proyecto Universitario</span>
+                    <h3>Sistema de Gestión Bancaria</h3>
+                    <p>Aplicación de escritorio creada en clase para entender cómo conectar Java con una base de datos SQL. Me sirvió para asentar conceptos de bases de datos relacionales.</p>
+                </div>
+
+                <div class="mini-card">
+                    <span class="tag">Emprendimiento Real</span>
+                    <h3>LizaTou (E-Commerce)</h3>
+                    <p>Creación y gestión de mi propia tienda online de ropa y relojes. Uso Shopify, configuro las pasarelas de pago y gestiono la marca y los envíos.</p>
+                </div>
+
+                <div class="mini-card">
+                    <span class="tag">Práctica Académica</span>
+                    <h3>Dashboard en Tableau</h3>
+                    <p>Un ejercicio de visualización de datos donde analicé el rendimiento de un grupo de estaciones de esquí usando Tableau.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="formacion">
+        <div class="glass-card">
+            <h2>Formación Académica</h2>
+            <div class="grid-2">
+                <div>
+                    <img src="images.jpg" alt="Universidad de Deusto" class="uni-image">
+                    
+                    <h3>Grado en Ingeniería Informática</h3>
+                    <p style="color: #00e5ff;">Universidad de Deusto | 2024 - Actualidad</p>
+                    <p>Enfocado en dominar la lógica del desarrollo de software y con la ambición de aplicar los conocimientos teóricos a retos del mundo real.</p>
+                </div>
+                <div>
+                    <div class="mini-card" style="margin-bottom: 20px;">
+                        <h3>Bachillerato Científico-Tecnológico</h3>
+                        <p style="color: #00e5ff; font-size: 0.9rem;">IES San Adrián | Finalizado en 2024</p>
+                        <p>Cursado íntegramente en euskera.</p>
+                    </div>
+
+                    <div class="mini-card">
+                        <h3>Certificaciones y Logros</h3>
+                        <ul style="list-style-position: inside; color: #ccc; line-height: 1.8;">
+                            <li>Certificado en Inteligencia Artificial Generativa (Universidad de Deusto).</li>
+                            <li>Premio en competición municipal de Dibujo Técnico de Bilbao.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
